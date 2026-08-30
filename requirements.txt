@@ -1,0 +1,14 @@
+# Core runtime (always required)
+pyyaml>=6.0
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.0
+requests>=2.31
+click>=8.1
+
+# Dashboard API (server/main.py)
+# same as above — fastapi + uvicorn already listed
+
+# Optional: LangChain integration
+# pip install agentos[langchain]
+# langchain-core>=0.1

@@ -1,0 +1,649 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   AgentOS — Stability Through Restraint (Design System)
+   Fonts: Noto Serif (brand/display) + Inter (interface/body) + JetBrains Mono (metrics/code)
+   Palette: Washi Cream (#fcf9f7) · Sumi Black (#1C1B1A) · Sakura Accent (#F2C6CE)
+   Card Aesthetics: Frosted Glass / Backdrop Blur & Hairline Radiance
+───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Core Editorial Surfaces */
+  --bg:          #fcf9f7;
+  --surface:     rgba(255, 255, 255, 0.52);
+  --surface-hover: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface2:    #f5f2ef;
+  --surface3:    #eae7e3;
+
+  /* Frosted Glass Cards */
+  --glass-bg:    rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(28, 27, 26, 0.07);
+  --glass-blur:  blur(14px);
+
+  /* Hairline Borders */
+  --border:      rgba(28, 27, 26, 0.08);
+  --border2:     rgba(28, 27, 26, 0.15);
+  --border3:     rgba(28, 27, 26, 0.25);
+
+  /* Typography Colors */
+  --text:        #1C1B1A;
+  --muted:       #4a4640;
+  --dim:         #7b766f;
+
+  /* Editorial Accents */
+  --sumi:        #1C1B1A;
+  --sakura:      #F2C6CE;
+  --sakura-deep: #c46684;
+  --sakura-dim:  rgba(242, 198, 206, 0.25);
+
+  /* Restrained State Colors */
+  --green:       #1e7246;
+  --green-dim:   rgba(30, 114, 70, 0.08);
+  --amber:       #b56c07;
+  --amber-dim:   rgba(181, 108, 7, 0.08);
+  --red:         #b82030;
+  --red-dim:     rgba(184, 32, 48, 0.08);
+  --blue:        #2b5c8f;
+  --blue-dim:    rgba(43, 92, 143, 0.08);
+
+  /* Radii */
+  --radius:      10px;
+  --radius-sm:   4px;
+  --radius-xs:   2px;
+
+  /* Shadows — Soft ambient light */
+  --shadow-sm:   0 2px 8px rgba(28, 27, 26, 0.02), 0 1px 2px rgba(28, 27, 26, 0.02);
+  --shadow-md:   0 8px 30px rgba(28, 27, 26, 0.04), 0 2px 6px rgba(28, 27, 26, 0.02);
+  --shadow-lg:   0 14px 44px rgba(28, 27, 26, 0.06), 0 4px 12px rgba(28, 27, 26, 0.03);
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #e5e2e0;
+  color: #1C1B1A;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Shell & Navigation with Ambient Glass Backdrop ──────────────────────── */
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(242, 198, 206, 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 75%, rgba(235, 230, 224, 0.45) 0%, transparent 50%),
+    #fcf9f7;
+  background-attachment: fixed;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(252, 249, 247, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Noto Serif', serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--sumi);
+}
+
+.topbar-brand .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sakura-deep);
+  box-shadow: 0 0 0 2px rgba(242, 198, 206, 0.6);
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.main {
+  flex: 1;
+  padding: 40px 48px 64px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Typography Helpers ───────────────────────────────────────────────────── */
+.font-display { font-family: 'Noto Serif', serif; }
+.font-headline { font-family: 'Noto Serif', serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Badges & Status Pills (No Emojis) ────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+  line-height: 1.3;
+}
+
+.badge-green {
+  background: var(--green-dim);
+  color: var(--green);
+  border-color: rgba(30, 114, 70, 0.2);
+}
+
+.badge-red {
+  background: var(--red-dim);
+  color: var(--red);
+  border-color: rgba(184, 32, 48, 0.2);
+}
+
+.badge-amber {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: rgba(181, 108, 7, 0.25);
+}
+
+.badge-blue {
+  background: var(--blue-dim);
+  color: var(--blue);
+  border-color: rgba(43, 92, 143, 0.2);
+}
+
+.badge-dim {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ── Section Header ───────────────────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--sumi);
+}
+
+.refresh-info {
+  font-size: 12px;
+  color: var(--dim);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refresh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
+
+/* ── Frosted Blur Glass Cards (Matching Hero Style) ────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: 0 10px 40px rgba(28, 27, 26, 0.04);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+  position: relative;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 44px rgba(28, 27, 26, 0.06);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  font-family: 'Inter', sans-serif;
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--sumi);
+}
+
+.stat-value.green { color: var(--green); }
+.stat-value.red   { color: var(--red); }
+.stat-value.amber { color: var(--amber); }
+.stat-value.blue  { color: var(--blue); }
+
+/* ── Frosted Glass Table Card ─────────────────────────────────────────────── */
+.table-card {
+  background: rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(28, 27, 26, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 14px 22px;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: rgba(252, 250, 247, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(28, 27, 26, 0.06);
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(28, 27, 26, 0.06);
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+tbody td {
+  padding: 15px 22px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.agent-name {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Cost Progress Meter ──────────────────────────────────────────────────── */
+.cost-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cost-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(28, 27, 26, 0.06);
+  overflow: hidden;
+  min-width: 60px;
+}
+
+.cost-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Frosted Glass Agent Detail Timeline Page ─────────────────────────────── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-family: 'Inter', sans-serif;
+  color: var(--dim);
+  margin-bottom: 24px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.back-btn:hover {
+  color: var(--sumi);
+  transform: translateX(-2px);
+}
+
+.agent-header {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 30px rgba(28, 27, 26, 0.03);
+}
+
+.agent-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sumi);
+  margin-bottom: 12px;
+}
+
+.agent-subtitle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--border2);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 16px;
+  animation: fadeIn 0.3s ease both;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 18px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border2);
+  z-index: 2;
+  transition: transform 0.15s ease;
+}
+
+.timeline-card {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 20px rgba(28, 27, 26, 0.02);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.timeline-card:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 28px rgba(28, 27, 26, 0.04);
+}
+
+.timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.timeline-event {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+.timeline-ts {
+  font-size: 11px;
+  color: var(--dim);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.timeline-detail {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timeline-detail span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Empty State ──────────────────────────────────────────────────────────── */
+.empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--muted);
+}
+
+.empty-title {
+  font-family: 'Noto Serif', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--sumi);
+  margin-bottom: 8px;
+}
+
+.empty-text {
+  font-size: 13px;
+  color: var(--dim);
+}
+
+/* ── Skeleton Loader ──────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.3) 25%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.3) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Micro-Animations ─────────────────────────────────────────────────────── */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.92); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .topbar { padding: 0 20px; }
+  .main { padding: 24px 20px; }
+}
+
+@media (max-width: 540px) {
+  .stats-row { grid-template-columns: 1fr; }
+}
+
+/* ── Japanese Editorial Theme Overrides for Landing Page ─────────────────── */
+.editorial-landing {
+  background-color: #fcf9f7;
+  color: #1C1B1A;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hairline-separator {
+  height: 1px;
+  background-color: #1C1B1A;
+  opacity: 0.08;
+  width: 100%;
+}
+
+.sakura-drift {
+  animation: branch-sway 20s ease-in-out infinite alternate;
+}
+
+@keyframes branch-sway {
+  0%   { background-position: 50% 50%; }
+  100% { background-position: 52% 48%; }
+}
+
+.hero-entrance {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fade-slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-entrance:nth-child(1) { animation-delay: 0.15s; }
+.hero-entrance:nth-child(2) { animation-delay: 0.3s; }
+.hero-entrance:nth-child(3) { animation-delay: 0.45s; }
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal-section.is-visible .stagger-item:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateX(0); }
+.reveal-section.is-visible .stagger-item:nth-child(2) { transition-delay: 0.25s; opacity: 1; transform: translateX(0); }
+.reveal-section.is-visible .stagger-item:nth-child(3) { transition-delay: 0.4s; opacity: 1; transform: translateX(0); }
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.petal {
+  position: fixed;
+  top: -15px;
+  background-color: #F2C6CE;
+  border-radius: 100% 0 100% 0;
+  width: 10px;
+  height: 10px;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 100;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+.btn-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-hover:hover {
+  transform: scale(1.02);
+  letter-spacing: 0.1em;
+}

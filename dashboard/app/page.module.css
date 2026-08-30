@@ -1,0 +1,28 @@
+/* page.module.css — aligned to AgentOS white×pink design system */
+
+/* Override any Next.js scaffold remnants */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--bg);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+/* Disable dark-mode inversion — we always use light theme */
+@media (prefers-color-scheme: dark) {
+  .page {
+    --background: var(--bg);
+    --foreground: var(--surface);
+    --text-primary: var(--text);
+    --text-secondary: var(--muted);
+  }
+}

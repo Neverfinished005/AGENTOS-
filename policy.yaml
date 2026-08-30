@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────
+#  AgentOS Policy Configuration
+#  ─────────────────────────────────────────────────────────────
+#  This file controls how the AgentOS guard behaves.
+#  It is git-committable and human-readable.
+#
+#  Resolution order (most specific wins):
+#    1. Inline decorator args  → @agent_guard(budget_usd=10.0)
+#    2. agents.<name> block    → per-agent overrides below
+#    3. default block          → global baseline
+#    4. Hard-coded defaults    → budget=$5, loop=4, shadow=true
+# ─────────────────────────────────────────────────────────────
+
+default:
+  # Dollar cap per agent run. Agent is warned (shadow) or killed (enforce)
+  # the moment cumulative spend crosses this value.
+  budget_usd: 5.00
+
+  # Number of identical consecutive tool calls (same tool + same args)
+  # before a loop violation is triggered.
+  loop_threshold: 4
+
+  # shadow: true  → detect & warn only. Agent keeps running.
+  #                 Use this for new pilots — builds trust.
+  # shadow: false → hard kill. Agent is stopped immediately.
+  #                 Use this when the customer has opted into enforcement.
+  shadow: true
+
+  # Slack incoming webhook URL for alerts.
+  # Leave empty ("") to disable Slack notifications.
+  slack_webhook_url: ""
+
+# ─────────────────────────────────────────────────────────────
+#  Per-Agent Overrides
+#  ─────────────────────────────────────────────────────────────
+#  Add a block here for any agent that needs custom limits.
+#  Only specify the fields you want to override — the rest
+#  inherit from the default block above.
+# ─────────────────────────────────────────────────────────────
+
+agents:
+  # Demo agents — these match the function names in demo.py
+  healthy_agent:
+    budget_usd: 5.00
+    loop_threshold: 4
+    shadow: false          # healthy agent uses enforce mode to prove it completes cleanly
+
+  budget_blowout_agent:
+    budget_usd: 5.00
+    loop_threshold: 999    # loop detection effectively off for this demo
+    shadow: false          # enforce mode — we WANT it to get killed
+
+  infinite_loop_agent:
+    budget_usd: 999.00     # budget effectively off for this demo
+    loop_threshold: 4
+    shadow: false          # enforce mode — we WANT it to get killed
+
+  # Example of a real production agent in shadow mode:
+  # my_production_agent:
+  #   budget_usd: 25.00
+  #   loop_threshold: 6
+  #   shadow: true
+  #   slack_webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
