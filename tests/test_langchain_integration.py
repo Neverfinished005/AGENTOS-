@@ -13,6 +13,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import pytest
 from uuid import uuid4
 
+# LangChain is an optional extra: skip this file, not the whole run, without it
+pytest.importorskip("langchain_core")
+
 from agentos.integrations.langchain import AgentOSCallbackHandler
 from agentos.exceptions import AgentKilled
 

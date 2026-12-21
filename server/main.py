@@ -306,7 +306,7 @@ def get_events(limit: int = 20):
     """
     import sqlite3
     try:
-        conn = sqlite3.connect(_DB_PATH)
+        conn = sqlite3.connect(_logger.db_path)
         conn.row_factory = sqlite3.Row
         cur = conn.execute(
             "SELECT * FROM events ORDER BY id DESC LIMIT ?", (limit,)

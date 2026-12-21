@@ -40,7 +40,7 @@ Write-OK "uvicorn ready"
 
 # ── 1. Run tests ──────────────────────────────────────────
 if (-not $SkipTests) {
-    Write-Header "Running Test Suite (44 tests)"
+    Write-Header "Running Test Suite"
     $result = python -m pytest tests/ -q --tb=short 2>&1
     if ($LASTEXITCODE -ne 0) {
         Write-Fail "Tests FAILED. Fix failures before starting services."
