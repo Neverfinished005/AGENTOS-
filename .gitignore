@@ -17,6 +17,8 @@ ENV/
 .coverage
 htmlcov/
 *.db
+*.db-shm
+*.db-wal
 agentos.db
 agentos_test.db
 *.sqlite3

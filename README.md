@@ -23,21 +23,30 @@ It enforces budget caps and loop detection before runaway agents cost you money 
 
 ### 1. Install dependencies
 
-```powershell
-pip install fastapi uvicorn pyyaml
+Needs Python 3.10+ and Node.js 18+.
+
+```bash
+pip install -e . pytest httpx
 ```
 
 ### 2. Start everything
 
-```powershell
-.\run_all.ps1
+```bash
+bash run_all.sh        # macOS / Linux
 ```
 
-This will:
-- ✅ Run the full test suite (44 tests)
+```powershell
+.\run_all.ps1          # Windows
+```
+
+On Windows this will:
+- ✅ Run the full test suite
 - 🚀 Start the intercept server on `http://localhost:8000`
 - 🎬 Run the demo to seed events into `agentos.db`
 - 📊 Start the dashboard on `http://localhost:3000`
+
+On macOS and Linux it starts the server and the dashboard. Run `python demo.py` in a second
+terminal to add events.
 
 Press `Ctrl+C` to stop all services.
 
@@ -172,22 +181,25 @@ dashboard/
     api/events/       ← Next.js API route → FastAPI proxy
 
 tests/
-  test_budget_guard.py    ← 10 unit tests
+  test_budget_guard.py    ← 9 unit tests
   test_loop_detector.py   ← 9 unit tests
   test_shadow_mode.py     ← 7 integration tests
   test_policy_loader.py   ← 8 unit tests
   test_api.py             ← 11 API endpoint tests
+  test_pilot_leads.py     ← 3 API endpoint tests
+  test_langchain_integration.py ← 20 tests (needs langchain-core)
 ```
 
 ---
 
 ## Running Tests
 
-```powershell
+```bash
+pip install -e ".[dev]"
 python -m pytest tests/ -v
 ```
 
-**44 tests · 0 failures.**
+The LangChain tests are skipped if `langchain-core` is not installed.
 
 ---
 
@@ -230,4 +242,4 @@ Events that fire alerts: `budget_warning` · `budget_kill` · `loop_warning` · 
 
 ## License
 
-MIT
+[MIT](LICENSE)
